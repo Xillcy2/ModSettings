@@ -1,0 +1,8 @@
+{
+  "id": "ModSettings",
+  "apiVersion": 1,
+  "assemblies": [
+    "ModSettings.dll"
+  ],
+  "entry": "ModSettings.ModSettingsMod"
+}

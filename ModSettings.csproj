@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Mod Settings for Meitou (code-mod API v1): one in-game window for every mod's settings. Built twice by MeitouMods/_dual (Directory.Build.props):
+       Classic for the games up to 0.17.1, Modern for 0.17.2-nightly.20261109 on; the game supplies its DLLs. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>ModSettings.$(MeitouLayout)</AssemblyName>
+    <RootNamespace>ModSettings</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- The offline check (ModSettingsCheck) drives the Settings screen's tab directly. -->
+    <Compile Remove="ModSettingsCheck/**" />
+    <None Remove="ModSettingsCheck/**" />
+    <InternalsVisibleTo Include="ModSettingsCheck" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- The snippet other mods copy is not part of this mod. -->
+    <Compile Remove="for-mod-authors/**" />
+    <None Remove="for-mod-authors/**" />
+  </ItemGroup>
+  <Import Project="$(MeitouDualDir)Meitou.GameRefs.targets" />
+</Project>

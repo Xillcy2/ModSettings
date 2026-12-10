@@ -1,0 +1,11 @@
+<Project>
+  <!--
+    One source, two builds, for every project here (the mod and ModSettingsCheck): Classic (the eleven-assembly games: 0.16.1 nightlies,
+    0.17.0, 0.17.1) and Modern (0.17.2-nightly.20261109 on), packaged together by MeitouMods/_dual/package.py (README.md there).
+    dotnet build -p:MeitouLayout=Classic|Modern (default Modern); -p:GameDir=<folder> or MEITOU_GAME_DIR builds against another game of that layout.
+  -->
+  <Import Project="$(MSBuildThisFileDirectory)_dual\Meitou.Dual.props" />
+  <PropertyGroup>
+    <DefaultItemExcludes>$(DefaultItemExcludes);_dual/**</DefaultItemExcludes>
+  </PropertyGroup>
+</Project>

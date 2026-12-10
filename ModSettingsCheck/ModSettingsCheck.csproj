@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    Offline check of Mod Settings against a real game: the "Mod settings" tab installed in the Settings screen (every member found by name, the
+    transpilers applied for real), then opened on a Settings menu: the game's own Entries() gives the tab's rows, one of each kind. Built against either
+    layout like the mod (Directory.Build.props); it checks the game it was built against (its DLLs are copied beside it):
+      dotnet run -c Release                                                (Modern: the newest installed game)
+      dotnet run -c Release -p:MeitouLayout=Classic                        (0.16.1-nightly.20261106.2)
+      dotnet run -c Release -p:MeitouLayout=Classic -p:GameDir=<folder>    (another classic game, e.g. MeitouMods\_hosts\0.17.1)
+  -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <MeitouGamePrivate>true</MeitouGamePrivate>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\ModSettings.csproj" />
+  </ItemGroup>
+  <Import Project="$(MeitouDualDir)Meitou.GameRefs.targets" />
+</Project>

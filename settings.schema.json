@@ -1,0 +1,22 @@
+{
+  "title": "Mod Settings",
+  "description": "This window itself.",
+  "file": "ModSettings.settings.json",
+  "settings": [
+    {
+      "id": "buttonCorner", "label": "Extra MODS button", "type": "choice", "applies": "live", "default": "hidden",
+      "options": [
+        { "value": "topRight", "label": "Top right" },
+        { "value": "topLeft", "label": "Top left" },
+        { "value": "bottomLeft", "label": "Bottom left" },
+        { "value": "bottomRight", "label": "Bottom right" },
+        { "value": "hidden", "label": "Hidden" }
+      ],
+      "help": "A MODS button on the play screen that opens a small window with these settings. Off by default: they are here in Esc, Settings, Mods (and the F10 menu has a row for the window)."
+    },
+    {
+      "id": "windowScale", "label": "Window size", "type": "number", "min": 0.7, "max": 1.6, "step": 0.05, "default": 1, "unit": "x", "applies": "live",
+      "help": "Size of the MODS button's window."
+    }
+  ]
+}
